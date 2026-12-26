@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio — ToonBG Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="mode-banner"></div>
+  <header id="site-header"></header>
+
+  <main class="container" style="padding-top: 22px;">
+    <section id="admin-auth-loading" class="panel" style="max-width: 440px; margin: 32px auto;">
+      <div class="skeleton-line shimmer" style="width: 55%; height: 22px; margin-bottom: 12px;"></div>
+      <div class="skeleton-line shimmer" style="width: 85%; margin-bottom: 18px;"></div>
+      <div class="skeleton-pill shimmer" style="width: 100%; height: 42px; margin-bottom: 12px;"></div>
+      <div class="skeleton-pill shimmer" style="width: 100%; height: 42px;"></div>
+    </section>
+
+    <section id="admin-login-section" class="panel" style="max-width: 440px; margin: 32px auto; display:none;">
+      <h1 style="font-size: 1.4rem; margin-bottom: 6px;">Admin Login</h1>
+      <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
+        Sign in with your authorized admin email and password.
+      </p>
+      <form id="admin-login-form" class="form-grid">
+        <div class="form-group full">
+          <label for="login-email">Admin Email</label>
+          <input id="login-email" type="email" class="input" required placeholder="admin@example.com" />
+        </div>
+        <div class="form-group full">
+          <label for="login-password">Password</label>
+          <div class="pw-wrap">
+            <input id="login-password" type="password" class="input" required placeholder="••••••••" />
+            <button type="button" id="toggle-pw-btn" class="pw-toggle">Show</button>
+          </div>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Admin Studio</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="admin-dashboard-section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <h1 style="font-size: 1.45rem;">Admin Upload Studio</h1>
+          <span id="admin-email-badge" style="color: var(--accent); font-size: 0.84rem;"></span>
+        </div>
+        <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+
+      <div id="admin-config-alert"></div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="spec-label">Uploaded Backgrounds</div>
+          <div id="stat-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="spec-label">Total Downloads</div>
+          <div id="stat-downloads" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="spec-label">Total Views</div>
+          <div id="stat-views" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="spec-label">Backend Status</div>
+          <div id="stat-mode" class="stat-value" style="font-size:1.1rem; color:#7dd3fc;">Live Cloud</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size: 1.15rem; margin-bottom: 14px;">+ Upload New 2D Background(s)</h2>
+        <form id="upload-form" class="form-grid">
+          <div class="form-group full">
+            <label for="file-input">Select 1 or Multiple Photos from Gallery *</label>
+            <input id="file-input" type="file" accept="image/*" multiple class="input" required />
+            <div id="detected-format-hint" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"></div>
+            <div id="file-queue-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="upload-title">Title (optional for bulk upload)</label>
+            <input id="upload-title" class="input" placeholder="e.g. Sunrise Village Hut" />
+          </div>
+
+          <div class="form-group">
+            <label for="upload-category">Category *</label>
+            <select id="upload-category" class="input"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="upload-orientation">Format / Aspect Ratio</label>
+            <select id="upload-orientation" class="input">
+              <option value="auto">Auto (Match Image Ratio)</option>
+              <option value="16:9">YouTube Landscape (16:9)</option>
+              <option value="9:16">Shorts Vertical (9:16)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="upload-resolution">Resolution Label</label>
+            <input id="upload-resolution" class="input" value="2560 × 1440 (2K HD)" />
+          </div>
+
+          <div class="form-group full">
+            <label for="upload-tags">Search Tags (comma separated)</label>
+            <input id="upload-tags" class="input" placeholder="village, hut, morning, story, 2d cartoon" />
+          </div>
+
+          <div class="form-group full">
+            <label for="upload-description">Short Description (for SEO)</label>
+            <textarea
+              id="upload-description"
+              class="input"
+              rows="2"
+              placeholder="Clean 2D animated background ready for YouTube cartoon stories."
+            ></textarea>
+          </div>
+
+          <div class="form-group full" id="upload-progress-wrap" style="display:none;">
+            <div id="upload-status-text" style="font-size:0.84rem; color:#7dd3fc;">Uploading...</div>
+            <div class="progress-track">
+              <div id="upload-progress-bar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" id="upload-submit-btn" class="btn btn-primary" style="width:100%;">
+              Publish to Live Website
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" id="ai-control-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;">✨ AI &amp; Credits Control Center</h2>
+          <button type="button" id="ai-scan-all-btn" class="btn btn-secondary btn-sm">Scan &amp; Index All Images</button>
+        </div>
+        <div id="ai-backend-notice" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;"></div>
+
+        <div class="stats-row" id="ai-stats-row">
+          <div class="stat-card">
+            <div class="spec-label">Total Users (D1)</div>
+            <div id="ai-stat-users" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="spec-label">Daily AI Searches</div>
+            <div id="ai-stat-daily-searches" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="spec-label">Total AI Requests</div>
+            <div id="ai-stat-total-req" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="spec-label">Failed Requests</div>
+            <div id="ai-stat-failed" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="spec-label">Credits Used Today</div>
+            <div id="ai-stat-credits-used" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <div id="ai-scan-status" style="font-size:0.82rem; color:#7dd3fc; margin-bottom:12px; display:none;"></div>
+
+        <form id="ai-settings-form" class="form-grid">
+          <div class="form-group">
+            <label for="ai-daily-credits">Daily Free Credits</label>
+            <input id="ai-daily-credits" type="number" min="0" max="1000" class="input" value="20" />
+          </div>
+          <div class="form-group">
+            <label for="ai-search-cost">AI Search Cost</label>
+            <input id="ai-search-cost" type="number" min="0" max="50" class="input" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="ai-similar-cost">Similar Search Cost</label>
+            <input id="ai-similar-cost" type="number" min="0" max="50" class="input" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="ai-rec-cost">AI Recommendation Cost</label>
+            <input id="ai-rec-cost" type="number" min="0" max="50" class="input" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="ai-primary-provider">Primary AI Provider</label>
+            <select id="ai-primary-provider" class="input">
+              <option value="workers_ai">Cloudflare Workers AI</option>
+              <option value="gemini">Gemini API (if Secret set)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ai-enabled-select">AI System Status</label>
+            <select id="ai-enabled-select" class="input">
+              <option value="true">Enabled</option>
+              <option value="false">Disabled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ai-guest-select">Guest AI Search</label>
+            <select id="ai-guest-select" class="input">
+              <option value="true">Enabled</option>
+              <option value="false">Disabled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ai-gemini-fallback">Gemini Backup Fallback</label>
+            <select id="ai-gemini-fallback" class="input">
+              <option value="true">Enabled (when key configured)</option>
+              <option value="false">Disabled</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="ai-categories-input">Manage Categories (comma separated)</label>
+            <input id="ai-categories-input" class="input" placeholder="Village, Jungle & Forest, Royal Palace, ..." />
+          </div>
+          <div class="form-group full">
+            <button type="submit" id="ai-save-settings-btn" class="btn btn-primary" style="width:100%;">Save AI &amp; Credit Settings</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;">Manage Backgrounds</h2>
+          <input id="admin-search" class="input" style="max-width:260px;" placeholder="Filter uploaded items..." />
+        </div>
+        <div id="admin-list" class="admin-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 style="font-size:1.15rem;">Edit Background</h2>
+        <button type="button" id="close-edit-btn" class="btn btn-secondary btn-sm">✕</button>
+      </div>
+      <form id="edit-form" class="form-grid">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group full">
+          <label for="edit-title">Title</label>
+          <input id="edit-title" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-category">Category</label>
+          <select id="edit-category" class="input"></select>
+        </div>
+        <div class="form-group">
+          <label for="edit-orientation">Format</label>
+          <select id="edit-orientation" class="input">
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-crop-mode">Aspect Handling</label>
+          <select id="edit-crop-mode" class="input">
+            <option value="keep">Keep Original Image</option>
+            <option value="force">Smart-Crop to Format</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-resolution">Resolution</label>
+          <input id="edit-resolution" class="input" />
+        </div>
+        <div class="form-group full">
+          <label for="edit-tags">Tags</label>
+          <input id="edit-tags" class="input" />
+        </div>
+        <div class="form-group full">
+          <label for="edit-description">Description</label>
+          <textarea id="edit-description" class="input" rows="2"></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/admin-page.js"></script>
+</body>
+</html>

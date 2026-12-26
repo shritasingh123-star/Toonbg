@@ -1,0 +1,15 @@
+name = "toonbg"
+main = "src/worker.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "toonbg-db"
+database_id = "495b14f3-1b8b-4e41-bed9-c05d35b85bdf"

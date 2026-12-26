@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Request Scene — ToonBG Studio</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="mode-banner"></div>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <article class="prose-page">
+      <h1>Contact &amp; Request a 2D Cartoon Scene</h1>
+      <p>
+        Need a specific 2D cartoon background (such as a Village Market, Train Station, or Courtroom) or have a general inquiry? Send us a message below.
+      </p>
+
+      <form id="contact-form" class="form-grid" style="margin-top: 18px;">
+        <div class="form-group">
+          <label for="c-name">Your Name / Channel Name</label>
+          <input id="c-name" name="name" class="input" placeholder="e.g. Toon Stories TV" />
+        </div>
+        <div class="form-group">
+          <label for="c-email">Email (Optional)</label>
+          <input id="c-email" name="email" type="email" class="input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="c-ratio">Preferred Format</label>
+          <select id="c-ratio" name="ratio" class="input">
+            <option value="16:9">YouTube (16:9)</option>
+            <option value="9:16">Shorts / Reels (9:16)</option>
+            <option value="Inquiry">General / Copyright Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="c-idea">Message / Scene Description *</label>
+          <textarea
+            id="c-idea"
+            name="sceneIdea"
+            class="input"
+            rows="4"
+            required
+            placeholder="Describe the scene or inquiry..."
+          ></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Request</button>
+        </div>
+      </form>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { submitBackgroundRequest } from './js/firebase-service.js';
+    import { injectShell, showToast } from './js/utils.js';
+
+    injectShell('contact');
+
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      try {
+        await submitBackgroundRequest({
+          name: fd.get('name'),
+          email: fd.get('email'),
+          ratio: fd.get('ratio'),
+          sceneIdea: fd.get('sceneIdea'),
+        });
+        form.reset();
+        showToast('Thank you! Your message has been sent.');
+      } catch (err) {
+        showToast(err.message || 'Submit failed');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToonBG Studio — Free 2D Cartoon Story Backgrounds (2K HD)</title>
+  <meta
+    name="description"
+    content="Download free 2K HD 2D cartoon story backgrounds for YouTube animation, Shorts, and storytelling videos."
+  />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="mode-banner"></div>
+  <header id="site-header"></header>
+
+  <div class="container app-layout">
+    <aside class="desktop-sidebar" aria-label="Categories Sidebar">
+      <div class="sidebar-title">Categories</div>
+      <div id="desktop-category-list" class="sidebar-list"></div>
+    </aside>
+
+    <main class="main-col">
+      <section class="hero">
+        <h1>Free <span>2K HD 2D Cartoon</span> Backgrounds</h1>
+        <p>Ready-to-use story scenes for YouTube videos, Shorts, and 2D animations.</p>
+
+        <form id="search-form" class="search-box">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search scenes... (e.g. village, poor house, jungle, night)"
+            aria-label="Search backgrounds"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+      </section>
+
+      <div id="home-top-ad"></div>
+
+      <section id="filter-bar" class="filter-bar">
+        <div id="category-chips" class="chips-scroll" aria-label="Categories"></div>
+
+        <div class="filter-row">
+          <div class="format-pills" role="group" aria-label="Format filter">
+            <button type="button" class="format-pill active" data-format="All">All</button>
+            <button type="button" class="format-pill" data-format="16:9">YouTube (16:9)</button>
+            <button type="button" class="format-pill" data-format="9:16">Shorts (9:16)</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="fav-filter-btn" class="btn btn-secondary btn-sm">♥ Saved</button>
+            <button type="button" id="open-request-btn" class="btn btn-secondary btn-sm">+ Request Scene</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-meta">
+        <span id="results-info">Loading backgrounds...</span>
+        <span>2K HD Free Download</span>
+      </div>
+
+      <section id="gallery-grid" class="gallery-grid" aria-live="polite"></section>
+
+      <div class="load-more-wrap">
+        <button type="button" id="load-more-btn" class="btn btn-secondary" style="display:none;">
+          Load More
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="req-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="req-title" style="font-size:1.15rem;">Request a Scene</h2>
+        <button type="button" id="close-request-btn" class="btn btn-secondary btn-sm">✕</button>
+      </div>
+      <form id="request-form" class="form-grid">
+        <div class="form-group full">
+          <label for="req-idea">Scene Description *</label>
+          <textarea
+            id="req-idea"
+            name="sceneIdea"
+            class="input"
+            rows="3"
+            required
+            placeholder="Example: Small village shop at sunset, 2D cartoon style..."
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label for="req-ratio">Format</label>
+          <select id="req-ratio" name="ratio" class="input">
+            <option value="16:9">YouTube (16:9)</option>
+            <option value="9:16">Shorts (9:16)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="req-name">Your Name</label>
+          <input id="req-name" name="name" class="input" placeholder="Optional" />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>

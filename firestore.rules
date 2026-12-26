@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "shritasingh123@gmail.com";
+    }
+
+    match /backgrounds/{bgId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+
+      // Admin can edit any field; visitors can increment views, downloads, or submit a 1-5 star rating
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']) &&
+        request.resource.data.views == resource.data.get('views', 0) + 1
+      ) || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads']) &&
+        request.resource.data.downloads == resource.data.get('downloads', 0) + 1
+      ) || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ratingSum', 'ratingCount']) &&
+        request.resource.data.ratingCount == resource.data.get('ratingCount', 0) + 1 &&
+        request.resource.data.ratingSum >= resource.data.get('ratingSum', 0) + 1 &&
+        request.resource.data.ratingSum <= resource.data.get('ratingSum', 0) + 5
+      );
+    }
+
+    match /requests/{reqId} {
+      allow create: if request.resource.data.sceneIdea is string
+        && request.resource.data.sceneIdea.size() >= 3
+        && request.resource.data.sceneIdea.size() <= 1000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

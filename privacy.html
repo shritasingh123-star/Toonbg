@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ToonBG Studio</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="mode-banner"></div>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <article class="prose-page">
+      <h1>Privacy Policy</h1>
+      <p>Effective Date: December 2026</p>
+      <p>
+        ToonBG Studio respects your privacy. Visitors can browse and download 2D cartoon backgrounds without creating an account.
+      </p>
+
+      <h2>Information We Collect</h2>
+      <ul>
+        <li><strong>Local Preferences:</strong> Saved favorite backgrounds are stored locally in your browser via <code>localStorage</code> and cache.</li>
+        <li><strong>Scene Requests:</strong> When you submit a background request form, we store your requested scene description and optional name/email to fulfill requests.</li>
+        <li><strong>Usage Metrics:</strong> Anonymous view and download counts are recorded per background to surface popular scenes.</li>
+      </ul>
+
+      <h2>Advertising &amp; Cookies (Google AdSense / Ad Partners)</h2>
+      <p>
+        Third-party ad networks (such as Google AdSense, Adsterra, or Monetag) may use cookies or web beacons to serve relevant ads based on your visits to this and other websites.
+        You can manage or disable personalized advertising through your browser settings or Google Ad Settings.
+      </p>
+
+      <h2>Third-Party Cloud Services</h2>
+      <p>
+        We use Google Firebase for database services and Cloudinary for image delivery and optimization.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, please reach out via our <a href="contact.html" style="color:var(--accent);">Contact Page</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { injectShell } from './js/utils.js';
+    injectShell('privacy');
+  </script>
+</body>
+</html>

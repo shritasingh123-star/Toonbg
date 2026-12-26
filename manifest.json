@@ -1,0 +1,9 @@
+{
+  "name": "ToonBG Studio - 2D Cartoon Story Backgrounds",
+  "short_name": "ToonBG Studio",
+  "description": "Free 2K HD 2D cartoon story backgrounds for YouTube and Shorts creators.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1220",
+  "theme_color": "#ff6b35"
+}
