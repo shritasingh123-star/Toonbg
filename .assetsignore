@@ -1,0 +1,9 @@
+# Exclude backend, database schema, and config files from public static assets
+src/
+schema.sql
+wrangler.toml
+firestore.rules
+SETUP.md
+.git/
+.gitignore
+node_modules/
